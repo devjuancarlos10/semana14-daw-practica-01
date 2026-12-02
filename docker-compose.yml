@@ -1,0 +1,66 @@
+# =============================================================================
+#  product_service - Orquestación local con Docker Compose v2
+#  Servicios: web (Django + gunicorn) y db (PostgreSQL 15)
+#  Las credenciales NO están aquí: se leen del archivo .env (ver .env.example)
+# =============================================================================
+name: product_service
+
+services:
+  db:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Defina POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Defina POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # persistencia de datos
+    networks:
+      - backend                              # SOLO red interna
+    # Sin "ports:" -> la BD NO se expone al host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: product_service-web:1.0
+    restart: unless-stopped
+    env_file: .env                           # variables segregadas
+    environment:
+      POSTGRES_HOST: db                      # nombre del servicio = hostname en la red de Docker
+      POSTGRES_PORT: "5432"
+    # IA: [con --scale web=2 falla "port is already allocated" si se publica 8000:8000] → Solución manual: publicar un rango de puertos en el host; cada réplica toma uno libre (8000, 8001)
+    ports:
+      - "${WEB_PORT_RANGE:-8000-8001}:8000"
+    depends_on:
+      db:
+        condition: service_healthy           # espera a que PostgreSQL acepte conexiones
+    networks:
+      - frontend
+      - backend
+    stop_grace_period: 25s                   # tiempo para graceful shutdown de gunicorn
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 384M
+
+networks:
+  frontend:
+    driver: bridge
+  backend:
+    driver: bridge
+    internal: true                           # sin salida a Internet ni acceso desde el host
+
+volumes:
+  pgdata:
