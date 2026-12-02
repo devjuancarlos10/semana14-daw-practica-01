@@ -1,0 +1,27 @@
+### Pruebas con la extensión REST Client de VS Code (alternativa a Postman)
+@base = http://localhost:8000
+
+### Health check
+GET {{base}}/health/
+
+### Listar productos
+GET {{base}}/api/products/
+Accept: application/json
+
+### Filtrar por categoría
+GET {{base}}/api/products/?categoria=electronica
+
+### Crear producto
+POST {{base}}/api/products/
+Content-Type: application/json
+
+{"nombre": "Teclado mecánico Redragon", "precio": "189.90", "stock": 10, "categoria": "electronica"}
+
+### Actualizar parcialmente
+PATCH {{base}}/api/products/1/
+Content-Type: application/json
+
+{"stock": 7}
+
+### Eliminar
+DELETE {{base}}/api/products/1/

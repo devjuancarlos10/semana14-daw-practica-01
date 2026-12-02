@@ -1,0 +1,57 @@
+{
+  "info": {
+    "name": "product_service - Semana 14",
+    "description": "Colección para probar el microservicio product_service desplegado con Docker Compose.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "http://localhost:8000" }],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{base}}/health/" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('BD up', () => pm.expect(pm.response.json().database.status).to.eql('up'));"
+      ] } }]
+    },
+    {
+      "name": "Listar productos",
+      "request": { "method": "GET", "url": "{{base}}/api/products/" },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('200 OK', () => pm.response.to.have.status(200));",
+        "pm.test('tiene results', () => pm.expect(pm.response.json()).to.have.property('results'));"
+      ] } }]
+    },
+    {
+      "name": "Crear producto",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/api/products/",
+        "body": { "mode": "raw", "raw": "{\"nombre\": \"Teclado mecánico Redragon\", \"precio\": \"189.90\", \"stock\": 10, \"categoria\": \"electronica\"}" }
+      },
+      "event": [{ "listen": "test", "script": { "exec": [
+        "pm.test('201 Created', () => pm.response.to.have.status(201));",
+        "pm.collectionVariables.set('id', pm.response.json().id);"
+      ] } }]
+    },
+    {
+      "name": "Detalle producto",
+      "request": { "method": "GET", "url": "{{base}}/api/products/{{id}}/" }
+    },
+    {
+      "name": "Actualizar stock (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base}}/api/products/{{id}}/",
+        "body": { "mode": "raw", "raw": "{\"stock\": 7}" }
+      }
+    },
+    {
+      "name": "Eliminar producto",
+      "request": { "method": "DELETE", "url": "{{base}}/api/products/{{id}}/" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('204', () => pm.response.to.have.status(204));"] } }]
+    }
+  ]
+}
