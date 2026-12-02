@@ -1,0 +1,96 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Service · Panel</title>
+  <link rel="stylesheet" href="{% static 'api/app.css' %}">
+</head>
+<body>
+  {% csrf_token %}
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▣</span>
+      <div>
+        <h1>Product Service</h1>
+        <p>Microservicio de productos · Django REST + PostgreSQL en Docker</p>
+      </div>
+    </div>
+    <div class="instance" title="Hostname del contenedor que atendió esta página">
+      Instancia: <code>{{ hostname }}</code>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards">
+      <article class="card health" id="health-card">
+        <h2>Health check</h2>
+        <div class="health-row">
+          <span class="dot" id="health-dot"></span>
+          <strong id="health-status">Verificando…</strong>
+        </div>
+        <p class="muted" id="health-detail">GET /health/</p>
+      </article>
+      <article class="card stat"><h2>Productos</h2><p class="big" id="stat-count">–</p></article>
+      <article class="card stat"><h2>Unidades en stock</h2><p class="big" id="stat-stock">–</p></article>
+      <article class="card stat"><h2>Valor del inventario</h2><p class="big" id="stat-value">–</p></article>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 id="form-title">Nuevo producto</h2>
+        <form id="product-form" autocomplete="off">
+          <input type="hidden" name="id">
+          <label>Nombre<input name="nombre" required minlength="2" maxlength="120" placeholder="Ej. Laptop Lenovo"></label>
+          <div class="row">
+            <label>Precio (S/)<input name="precio" type="number" step="0.01" min="0" required placeholder="0.00"></label>
+            <label>Stock<input name="stock" type="number" min="0" step="1" required placeholder="0"></label>
+          </div>
+          <label>Categoría
+            <select name="categoria">
+              {% for value, label in categorias %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </label>
+          <div class="actions">
+            <button type="submit" class="btn primary" id="submit-btn">Guardar</button>
+            <button type="button" class="btn" id="cancel-btn" hidden>Cancelar</button>
+          </div>
+          <p class="msg" id="form-msg" role="status"></p>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="table-head">
+          <h2>Catálogo</h2>
+          <div class="filters">
+            <input id="search" type="search" placeholder="Buscar por nombre…">
+            <select id="filter-cat">
+              <option value="">Todas las categorías</option>
+              {% for value, label in categorias %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Nombre</th><th>Categoría</th><th class="num">Precio</th><th class="num">Stock</th><th></th></tr></thead>
+          <tbody id="product-rows"><tr><td colspan="6" class="muted">Cargando…</td></tr></tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="card endpoints">
+      <h2>Endpoints disponibles</h2>
+      <ul>
+        <li><span class="verb get">GET</span><a href="/health/">/health/</a> — estado del servicio y de la base de datos</li>
+        <li><span class="verb get">GET</span><a href="/api/products/">/api/products/</a> — listar (filtros <code>?categoria=</code>, <code>?search=</code>)</li>
+        <li><span class="verb post">POST</span><code>/api/products/</code> — crear producto</li>
+        <li><span class="verb get">GET</span><code>/api/products/{id}/</code> — detalle</li>
+        <li><span class="verb put">PUT/PATCH</span><code>/api/products/{id}/</code> — actualizar</li>
+        <li><span class="verb del">DELETE</span><code>/api/products/{id}/</code> — eliminar</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>UNCP · FIS · Desarrollo de Aplicaciones Web — Semana 14</footer>
+  <script src="{% static 'api/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+:root {
+  --bg: #f4f6fa; --card: #fff; --ink: #1d2433; --muted: #6b7386; --line: #e3e7ef;
+  --brand: #1f4fd1; --brand-ink: #fff; --ok: #1a9d55; --bad: #d23b3b; --warn: #d99a1a;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 2rem; background: #13213f; color: #fff;
+}
+.brand { display: flex; gap: .9rem; align-items: center; }
+.logo { font-size: 2rem; color: #6fa0ff; }
+.topbar h1 { margin: 0; font-size: 1.35rem; }
+.topbar p { margin: .1rem 0 0; color: #b8c4e0; font-size: .85rem; }
+.instance { font-size: .85rem; color: #b8c4e0; }
+.instance code { background: #22345e; color: #fff; padding: .15rem .45rem; border-radius: 4px; }
+.container { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.25rem; display: grid; gap: 1.25rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.25rem; }
+.card h2 { margin: 0 0 .75rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 1.25rem; }
+.big { margin: 0; font-size: 1.9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.health-row { display: flex; align-items: center; gap: .55rem; font-size: 1.15rem; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--warn); }
+.dot.ok { background: var(--ok); box-shadow: 0 0 0 4px #1a9d5522; }
+.dot.bad { background: var(--bad); box-shadow: 0 0 0 4px #d23b3b22; }
+.muted { color: var(--muted); font-size: .85rem; }
+.grid { display: grid; grid-template-columns: 340px 1fr; gap: 1.25rem; align-items: start; }
+form { display: grid; gap: .8rem; }
+label { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); min-width: 0; }
+input, select {
+  font: inherit; color: var(--ink); padding: .55rem .65rem; border: 1px solid var(--line);
+  border-radius: 7px; background: #fff; width: 100%; min-width: 0;
+}
+.filters input, .filters select { width: auto; }
+input:focus, select:focus { outline: 2px solid #1f4fd155; border-color: var(--brand); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.actions { display: flex; gap: .5rem; }
+.btn { font: inherit; padding: .55rem 1rem; border-radius: 7px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+.btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.btn.small { padding: .25rem .6rem; font-size: .8rem; }
+.btn.danger { color: var(--bad); }
+.msg { margin: 0; min-height: 1.2em; font-size: .85rem; }
+.msg.ok { color: var(--ok); } .msg.err { color: var(--bad); }
+.table-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+.table-head h2 { margin: 0; }
+.filters { display: flex; gap: .5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); }
+th { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.acts { text-align: right; white-space: nowrap; }
+.tag { font-size: .75rem; padding: .15rem .5rem; border-radius: 999px; background: #eef2fb; color: #2b4aa0; }
+.low { color: var(--bad); font-weight: 600; }
+.endpoints ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; font-size: .9rem; }
+.verb { display: inline-block; min-width: 82px; font-size: .72rem; font-weight: 700; margin-right: .5rem; }
+.verb.get { color: var(--ok); } .verb.post { color: var(--brand); } .verb.put { color: var(--warn); } .verb.del { color: var(--bad); }
+a { color: var(--brand); }
+footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 1.5rem; }
+@media (max-width: 900px) { .cards, .grid { grid-template-columns: 1fr; } }
