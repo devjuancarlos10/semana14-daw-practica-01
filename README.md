@@ -22,7 +22,7 @@ Incluye endpoint de **health check**, interfaz web de administración del catál
 
 ```bash
 # 1. Clonar
-git clone <URL-del-repositorio> && cd product_service
+git clone https://github.com/devjuancarlos10/semana14-daw-practica-01.git && cd semana14-daw-practica-01
 
 # 2. Variables de entorno (NUNCA commitear .env)
 cp .env.example .env
