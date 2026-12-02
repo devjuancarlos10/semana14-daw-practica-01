@@ -1,0 +1,4 @@
+* text=auto
+# Los scripts de shell deben tener finales de línea LF o fallan dentro del contenedor Linux
+*.sh text eol=lf
+Dockerfile text eol=lf
